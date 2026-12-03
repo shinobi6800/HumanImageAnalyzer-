@@ -7,7 +7,10 @@ from typing import Tuple
 class Settings:
     max_upload_bytes: int = 10 * 1024 * 1024
     max_image_pixels: int = 30_000_000
-    allowed_origins: Tuple[str, ...] = ("http://localhost:3000",)
+    allowed_origins: Tuple[str, ...] = (
+        "http://localhost:3000",
+        "http://127.0.0.1:3000",
+    )
 
     @classmethod
     def from_env(cls) -> "Settings":

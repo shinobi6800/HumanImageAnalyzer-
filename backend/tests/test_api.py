@@ -70,3 +70,16 @@ def test_analyze_endpoint_reports_pixel_limit_as_payload_too_large():
         app.dependency_overrides.clear()
 
     assert response.status_code == 413
+
+
+def test_cors_allows_local_dashboard_host_aliases():
+    response = TestClient(app).options(
+        "/api/v1/images/analyze",
+        headers={
+            "Origin": "http://127.0.0.1:3000",
+            "Access-Control-Request-Method": "POST",
+        },
+    )
+
+    assert response.status_code == 200
+    assert response.headers["access-control-allow-origin"] == "http://127.0.0.1:3000"
